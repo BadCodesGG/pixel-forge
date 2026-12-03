@@ -26,6 +26,13 @@ That package declares ^10 and calls only the named `minimatch()` export, which
 (`npm view @typescript-eslint/typescript-estree dependencies.minimatch`), then
 rerun `npm audit`.
 
+`vite` is a direct devDependency although nothing imports it: it is the peer
+dependency Vitest 5 runs on. Keep it at a major Vitest supports.
+
+TypeScript stays below 6.1 because typescript-eslint (used by the lint config)
+supports TypeScript <6.1.0 only; `.github/dependabot.yml` ignores newer
+versions until that changes.
+
 ## The one-way dependency rule
 
 ```

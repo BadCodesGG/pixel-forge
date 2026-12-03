@@ -13,6 +13,9 @@
     "isolatedModules": true,
     "jsx": "react-jsx",
     "incremental": true,
+    // TypeScript 6 defaults `types` to []. Tests and vitest.config.mts use Node
+    // APIs, so @types/node is listed here rather than left to arrive through
+    // Next's own type references. tsconfig.engine.json overrides this with [].
     "types": ["node"],
     "plugins": [
       {
