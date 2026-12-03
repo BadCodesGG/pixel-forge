@@ -67,11 +67,25 @@ describe("JSON-LD", () => {
     expect(videoGameJsonLd.name).toBe("Pixel Forge");
     expect(videoGameJsonLd.url).toBe("https://pixel.badcodes.dev");
     expect(videoGameJsonLd.description).toBe(BRAND.description);
-    expect(videoGameJsonLd.applicationCategory).toBe("Game");
+    expect(videoGameJsonLd.applicationCategory).toBe("GameApplication");
     expect(videoGameJsonLd.operatingSystem).toBe("Any (web browser)");
     expect(videoGameJsonLd.genre).toEqual(["Platformer", "Level editor"]);
     expect(videoGameJsonLd.gamePlatform).toBe("Web browser");
     expect(videoGameJsonLd.author.url).toBe("https://badcodes.dev");
+  });
+
+  it("keeps the Person author and names BadCodes as the publisher", () => {
+    expect(videoGameJsonLd.author).toEqual({
+      "@type": "Person",
+      "@id": "https://badcodes.dev/#person",
+      name: "Layth Abdelqader",
+      url: "https://badcodes.dev",
+    });
+    expect(videoGameJsonLd.publisher).toEqual({
+      "@type": "Organization",
+      name: "BadCodes",
+      url: "https://badcodes.dev",
+    });
   });
 
   it("links the author and the case study", () => {

@@ -42,5 +42,7 @@ export const BRAND = {
     siteUrl: "https://badcodes.dev",
     authorId: "https://badcodes.dev/#person",
     authorName: "Layth Abdelqader",
+    /** The studio name, the JSON-LD publisher. Its url is siteUrl. */
+    publisherName: "BadCodes",
   },
 } as const;
