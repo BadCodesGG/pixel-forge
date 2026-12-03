@@ -6,7 +6,7 @@ wrong months later. Read this before changing anything.
 
 ## Setup
 
-Node 22 or 24.
+Node 22 (22.13 or later) or 24.
 
 ```bash
 npm install
