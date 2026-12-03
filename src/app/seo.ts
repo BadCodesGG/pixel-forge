@@ -14,20 +14,20 @@ const OG_IMAGE = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(BRAND.origin),
-  title: BRAND.name,
+  title: BRAND.title,
   description: BRAND.description,
   // No canonical or og:url here: the root layout's would be inherited by every page, the 404 included.
   openGraph: {
     type: "website",
     siteName: BRAND.name,
     locale: "en_US",
-    title: BRAND.name,
+    title: BRAND.title,
     description: BRAND.description,
     images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: BRAND.name,
+    title: BRAND.title,
     description: BRAND.description,
     images: [OG_IMAGE],
   },
@@ -43,20 +43,30 @@ export function jsonLdHtml(data: unknown): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
-/** The one WebApplication node the home page emits. No email, price or rating. */
-export const webApplicationJsonLd = {
+/**
+ * The one JSON-LD node the home page emits: a VideoGame, since the app is a
+ * platformer with its own level editor. No email, price or rating.
+ */
+export const videoGameJsonLd = {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "VideoGame",
   name: BRAND.name,
   url: BRAND.origin,
   description: BRAND.description,
   applicationCategory: "GameApplication",
   operatingSystem: "Any (web browser)",
+  genre: ["Platformer", "Level editor"],
+  gamePlatform: "Web browser",
   image: `${BRAND.origin}/og.jpg`,
   author: {
     "@type": "Person",
     "@id": BRAND.credit.authorId,
     name: BRAND.credit.authorName,
+    url: BRAND.credit.siteUrl,
+  },
+  publisher: {
+    "@type": "Organization",
+    name: BRAND.credit.publisherName,
     url: BRAND.credit.siteUrl,
   },
   subjectOf: { "@type": "WebPage", url: BRAND.credit.href },
