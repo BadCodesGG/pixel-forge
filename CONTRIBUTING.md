@@ -6,7 +6,7 @@ wrong months later. Read this before changing anything.
 
 ## Setup
 
-Node 22 or 24.
+Node 22 (22.13 or later) or 24.
 
 ```bash
 npm install
@@ -25,6 +25,13 @@ That package declares ^10 and calls only the named `minimatch()` export, which
 11.x keeps. Drop the override once it declares minimatch >=11.0.1
 (`npm view @typescript-eslint/typescript-estree dependencies.minimatch`), then
 rerun `npm audit`.
+
+`vite` is a direct devDependency although nothing imports it: it is the peer
+dependency Vitest 5 runs on. Keep it at a major Vitest supports.
+
+TypeScript stays below 6.1 because typescript-eslint (used by the lint config)
+supports TypeScript <6.1.0 only; `.github/dependabot.yml` ignores newer
+versions until that changes.
 
 ## The one-way dependency rule
 
