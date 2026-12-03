@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { BRAND } from "@/branding";
+import { VISUALLY_HIDDEN } from "@/design/tokens";
 import { homeMetadata, jsonLdHtml, metadata, videoGameJsonLd } from "./seo";
 import robots from "./robots";
 import sitemap from "./sitemap";
@@ -85,10 +86,21 @@ describe("JSON-LD", () => {
 
 describe("home page heading", () => {
   it("has a heading and an intro that name the product", () => {
-    expect(BRAND.heading).toContain(BRAND.name);
-    expect(BRAND.intro).toContain(BRAND.name);
-    // Plain ASCII, per CONTRIBUTING.md.
-    expect(BRAND.heading + BRAND.intro).toMatch(/^[\x20-\x7e]+$/);
+    expect(BRAND.homeHeading).toBe("Pixel Forge: a browser platformer level editor");
+    expect(BRAND.homeIntro).toBe(
+      "Pixel Forge is a level editor and platformer that runs in your browser. Draw a course with terrain, coins, enemies and warp pipes, then press play to test it straight away.",
+    );
+  });
+
+  it("keeps the copy ASCII apart from the title's one middle dot", () => {
+    // Plain ASCII, per CONTRIBUTING.md. The title's dot is escaped in source, so the source stays ASCII.
+    const isAscii = (s: string) => [...s].every((c) => c.charCodeAt(0) >= 0x20 && c.charCodeAt(0) < 0x7f);
+    expect(isAscii(BRAND.homeHeading + BRAND.homeIntro)).toBe(true);
+    expect(isAscii(BRAND.title.replace(String.fromCharCode(0xb7), "-"))).toBe(true);
+  });
+
+  it("hides the heading visually with an inline box, not a utility class", () => {
+    expect(VISUALLY_HIDDEN).toMatchObject({ position: "absolute", width: 1, height: 1, overflow: "hidden", clipPath: "inset(50%)" });
   });
 });
 

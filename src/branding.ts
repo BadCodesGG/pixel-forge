@@ -11,18 +11,20 @@
  *
  * The rule: no character names, no franchise names, no publisher names.
  */
+const NAME = "Pixel Forge";
+
 export const BRAND = {
   /** Product name. Appears in the title bar, the manifest and the header. */
-  name: "Pixel Forge",
+  name: NAME,
   /** Used for the PWA manifest short_name (12 chars max is the usable budget). */
   shortName: "PixelForge",
   /** The page <title>, og:title and twitter:title. The middle dot is escaped to keep the source ASCII. */
-  title: "Pixel Forge \u00b7 browser platformer level editor",
+  title: `${NAME} \u00b7 browser platformer level editor`,
   /** The home page's visually hidden <h1>: the editor fills the screen, so it is for screen readers and crawlers. */
-  heading: "Pixel Forge: a browser platformer level editor",
-  /** The visually hidden intro under the <h1>, server-rendered so the raw HTML says what the app is. */
-  intro:
-    "Pixel Forge is a level editor and platformer that runs in your browser. Draw a course with terrain, coins, enemies and warp pipes, then press play to test it straight away.",
+  homeHeading: `${NAME}: a browser platformer level editor`,
+  /** The visually hidden intro under the home page's <h1>, server-rendered so the raw HTML says what the app is. */
+  homeIntro:
+    `${NAME} is a level editor and platformer that runs in your browser. Draw a course with terrain, coins, enemies and warp pipes, then press play to test it straight away.`,
   tagline: "Build a level. Play it. Send it to a friend.",
   description:
     "A level maker and platformer you can play in your browser. Build courses, test them instantly, and keep them in a file you can send to a friend.",

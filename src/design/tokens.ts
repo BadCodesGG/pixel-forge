@@ -651,6 +651,23 @@ export function well(face: string = UI.surfaceLo): PixelStyle {
   };
 }
 
+/**
+ * Visually hidden but read by screen readers and crawlers: the same box as
+ * Tailwind's sr-only, set inline so a dropped utility class can never put the
+ * home page's hidden heading on top of the game.
+ */
+export const VISUALLY_HIDDEN: PixelStyle = {
+  position: "absolute",
+  width: 1,
+  height: 1,
+  padding: 0,
+  margin: -1,
+  overflow: "hidden",
+  clipPath: "inset(50%)",
+  whiteSpace: "nowrap",
+  border: 0,
+};
+
 /** Hard, zero-blur drop shadow for things that are not buttons. */
 export function hardShadow(offset: number = SIZE.shadow, color: string = UI.ink): string {
   return `${offset}px ${offset}px 0 0 ${color}`;

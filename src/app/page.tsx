@@ -1,5 +1,5 @@
 import EditorShell from "@/components/EditorShell";
-import { UI } from "@/design/tokens";
+import { UI, VISUALLY_HIDDEN } from "@/design/tokens";
 import { BRAND } from "@/branding";
 import { homeMetadata, jsonLdHtml, videoGameJsonLd } from "./seo";
 
@@ -14,11 +14,12 @@ export const metadata = homeMetadata;
  * as a web page with a game embedded in it rather than as a game. The wordmark
  * lives in a floating dock inside the editor now, so it can get out of the way
  * when you press play. BRAND.name is still crawler-visible through the metadata
- * in layout.tsx, which is the surface that actually matters for it.
+ * in layout.tsx and through the hidden heading below.
  *
  * The page's one <h1> and its intro sentence are server-rendered but visually
- * hidden (sr-only): screen readers and crawlers get a heading and a line of
- * text saying what the app is, and the screen stays all game.
+ * hidden (VISUALLY_HIDDEN, an inline sr-only box): screen readers and crawlers
+ * get a heading and a line of text saying what the app is, and the screen stays
+ * all game.
  *
  * The keyboard hints that used to live up here are on every control as a title
  * attribute, next to the thing they act on.
@@ -27,8 +28,8 @@ export default function Home() {
   return (
     <main style={{ position: "fixed", inset: 0, overflow: "hidden", background: UI.bgDeep }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(videoGameJsonLd) }} />
-      <h1 className="sr-only">{BRAND.heading}</h1>
-      <p className="sr-only">{BRAND.intro}</p>
+      <h1 style={VISUALLY_HIDDEN}>{BRAND.homeHeading}</h1>
+      <p style={VISUALLY_HIDDEN}>{BRAND.homeIntro}</p>
       <EditorShell />
     </main>
   );
