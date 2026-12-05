@@ -31,6 +31,7 @@ import { hintFor, schemeFor, type Scheme } from "./controls";
 import type { InputSource } from "@/host/input";
 import { BRAND } from "@/branding";
 import { goToAbout } from "./aboutLink";
+import { enterAction } from "./enterKey";
 
 /**
  * THE EDITOR.
@@ -616,6 +617,9 @@ export default function Editor() {
       }
 
       if (e.key === "Enter") {
+        // A focused button keeps its Enter, so the browser presses it (enterKey.ts).
+        const enter = enterAction(e.target, s.mode);
+        if (enter === "button") return;
         e.preventDefault();
         if (s.mode === "edit") startPlay(e.shiftKey);
         else stopPlay();
