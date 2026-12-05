@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { BRAND } from "@/branding";
+import { faqPage, graph, siteId, siteNode } from "@/lib/seo-kit";
+import { FAQ } from "@/lib/home-content";
 
 /**
  * Share and search metadata, kept out of layout.tsx so a node test can import
@@ -38,18 +40,16 @@ export const homeMetadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-/** JSON-LD for an inline script tag: "<" is escaped so no string in it can close the tag. */
-export function jsonLdHtml(data: unknown): string {
-  return JSON.stringify(data).replace(/</g, "\\u003c");
-}
-
 /**
- * The one JSON-LD node the home page emits: a VideoGame, since the app is a
- * platformer with its own level editor. No email, price or rating.
+ * The app's JSON-LD node: a VideoGame, since the app is a platformer with its
+ * own level editor. No email, price or rating. It sits in the site's WebSite
+ * node (homeJsonLd), which is part of badcodes.dev.
  */
 export const videoGameJsonLd = {
   "@context": "https://schema.org",
   "@type": "VideoGame",
+  "@id": `${BRAND.origin}/#app`,
+  isPartOf: { "@id": siteId(BRAND.origin) },
   name: BRAND.name,
   url: BRAND.origin,
   description: BRAND.description,
@@ -71,3 +71,13 @@ export const videoGameJsonLd = {
   },
   subjectOf: { "@type": "WebPage", url: BRAND.credit.href },
 } as const;
+
+/**
+ * The home page's graph: the pixel.badcodes.dev WebSite (part of badcodes.dev, authored by its
+ * Person; both ids are defined on badcodes.dev), the game in it, and the FAQ the page shows.
+ */
+export const homeJsonLd = graph(
+  siteNode({ url: BRAND.origin, name: BRAND.name, description: BRAND.description }),
+  videoGameJsonLd,
+  faqPage(FAQ),
+);

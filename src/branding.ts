@@ -20,11 +20,8 @@ export const BRAND = {
   shortName: "PixelForge",
   /** The page <title>, og:title and twitter:title. The middle dot is escaped to keep the source ASCII. */
   title: `${NAME} \u00b7 browser platformer level editor`,
-  /** The home page's visually hidden <h1>: the editor fills the screen, so it is for screen readers and crawlers. */
+  /** The home page's one <h1>, at the top of the About copy under the editor (src/components/HomeCopy.tsx). */
   homeHeading: `${NAME}: a browser platformer level editor`,
-  /** The visually hidden intro under the home page's <h1>, server-rendered so the raw HTML says what the app is. */
-  homeIntro:
-    `${NAME} is a level editor and platformer that runs in your browser. Draw a course with terrain, coins, enemies and warp pipes, then press play to test it straight away.`,
   tagline: "Build a level. Play it. Send it to a friend.",
   description:
     "A level maker and platformer you can play in your browser. Build courses, test them instantly, and keep them in a file you can send to a friend.",

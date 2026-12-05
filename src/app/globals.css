@@ -46,11 +46,18 @@ body {
 }
 
 body {
-  /* The world is the viewport. Nothing scrolls, ever. overscroll-behavior
-     matters on a phone: without it, pull-to-refresh eats an upward swipe
-     mid-jump. */
-  overflow: hidden;
+  /* overscroll-behavior matters on a phone: without it, pull-to-refresh eats
+     an upward swipe mid-jump. */
   overscroll-behavior: none;
+}
+
+/* The game fills the first screen (page.tsx) and the About copy sits below it.
+   While a level is playing or the game is fullscreen, the Editor marks itself
+   with data-pf-lock and the page cannot scroll, so the world never moves out
+   from under a run. In build mode the page scrolls down to the copy. */
+html:has([data-pf-lock]),
+html:has([data-pf-lock]) body {
+  overflow: hidden;
 }
 
 ::selection {
@@ -205,6 +212,16 @@ body {
 @media (max-width: 640px) {
   .pf-key-hint {
     display: none;
+  }
+}
+
+/* A phone in portrait (375px): the view dock is a column, and at its normal spacing its last
+   button (About) ends up under the play dock. The short-landscape spacing below fits two buttons
+   a row and keeps the column clear of it. */
+@media (max-width: 480px) {
+  .pf-viewdock {
+    gap: 3px !important;
+    padding: 6px !important;
   }
 }
 

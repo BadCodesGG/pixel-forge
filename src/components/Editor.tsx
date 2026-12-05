@@ -29,6 +29,9 @@ import { audio } from "@/host/audio";
 import { TouchPad, useTouchControls } from "./TouchPad";
 import { hintFor, schemeFor, type Scheme } from "./controls";
 import type { InputSource } from "@/host/input";
+import { BRAND } from "@/branding";
+import { goToAbout } from "./aboutLink";
+import { enterAction } from "./enterKey";
 
 /**
  * THE EDITOR.
@@ -505,6 +508,27 @@ export default function Editor() {
     return () => document.removeEventListener("fullscreenchange", onChange);
   }, []);
 
+  /**
+   * The page under the game.
+   *
+   * The stage is one viewport tall and the About copy sits below it (page.tsx), so the page can
+   * scroll in build mode. Playing or going fullscreen brings the stage back to the top, and the
+   * root's data-pf-lock turns scrolling off until it ends (globals.css). The edit canvas zooms on
+   * the wheel, so its wheel never scrolls the page: React's onWheel is passive and cannot stop it.
+   */
+  const locked = ui.mode === "play" || fullscreen;
+  useEffect(() => {
+    if (locked) window.scrollTo(0, 0);
+  }, [locked]);
+
+  useEffect(() => {
+    const canvas = editCanvasRef.current;
+    if (!canvas) return;
+    const stop = (e: WheelEvent) => e.preventDefault();
+    canvas.addEventListener("wheel", stop, { passive: false });
+    return () => canvas.removeEventListener("wheel", stop);
+  }, []);
+
   const toggleFullscreen = useCallback(() => {
     if (document.fullscreenElement) void document.exitFullscreen();
     else void document.documentElement.requestFullscreen().catch(() => {});
@@ -593,6 +617,9 @@ export default function Editor() {
       }
 
       if (e.key === "Enter") {
+        // A focused button keeps its Enter, so the browser presses it (enterKey.ts).
+        const enter = enterAction(e.target, s.mode);
+        if (enter === "button") return;
         e.preventDefault();
         if (s.mode === "edit") startPlay(e.shiftKey);
         else stopPlay();
@@ -872,7 +899,7 @@ export default function Editor() {
   const scheme: Scheme = schemeFor(touch.active, inputSource?.gamepadSeen ?? false);
 
   return (
-    <div style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
+    <div data-pf-lock={locked || undefined} style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
       {/* ---- LAYER 1: THE WORLD ------------------------------------------- */}
       <div
         ref={wrapRef}
@@ -980,6 +1007,7 @@ export default function Editor() {
               onToggleFullscreen={toggleFullscreen}
               onLevels={() => setDialog({ kind: "levels" })}
               onHelp={() => setDialog({ kind: "controls" })}
+              onAbout={() => goToAbout()}
             />
 
             <ToolRail
@@ -1110,6 +1138,17 @@ export default function Editor() {
           override={touch.override}
           onSetOverride={touch.setOverride}
           onClose={() => setDialog(null)}
+          // Build mode only: while a level runs the page is locked to the game.
+          onAbout={
+            playing
+              ? undefined
+              : () => {
+                  setDialog(null);
+                  // After the Modal's unmount has handed focus back to the How to play button, so
+                  // keyboard and screen-reader users land on the copy the link scrolled to.
+                  window.setTimeout(() => goToAbout(), 0);
+                }
+          }
         />
       )}
     </div>
@@ -1213,7 +1252,7 @@ function TitlePlaque(props: { title: string; dirty: boolean; onRename: () => voi
 }
 
 /** Top-right: fixing mistakes, seeing more, and the level library. */
-function ViewDock(props: {
+export function ViewDock(props: {
   canUndo: boolean;
   canRedo: boolean;
   showGrid: boolean;
@@ -1228,6 +1267,7 @@ function ViewDock(props: {
   onToggleFullscreen: () => void;
   onLevels: () => void;
   onHelp: () => void;
+  onAbout: () => void;
 }) {
   return (
     <Panel
@@ -1279,6 +1319,14 @@ function ViewDock(props: {
       <Divider />
       <IconButton icon="help" label="How to play (?)" onClick={props.onHelp} />
       <ActionButton icon="folder" label="Levels" onClick={props.onLevels} title="All your levels" />
+      {/* Down to the About copy under the game. Fullscreen locks the page to the game, so off there. */}
+      <ActionButton
+        icon="down"
+        label="About"
+        onClick={props.onAbout}
+        disabled={props.fullscreen}
+        title={`About ${BRAND.name}, under the game`}
+      />
     </Panel>
   );
 }
