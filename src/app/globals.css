@@ -215,6 +215,16 @@ html:has([data-pf-lock]) body {
   }
 }
 
+/* A phone in portrait (375px): the view dock is a column, and at its normal spacing its last
+   button (About) ends up under the play dock. The short-landscape spacing below fits two buttons
+   a row and keeps the column clear of it. */
+@media (max-width: 480px) {
+  .pf-viewdock {
+    gap: 3px !important;
+    padding: 6px !important;
+  }
+}
+
 /*
  * A short landscape phone (844x390). The two part rows plus the top dock leave no room for the
  * tool rail, so the belt becomes ONE row (both groups side by side, 84px tall instead of 168) and

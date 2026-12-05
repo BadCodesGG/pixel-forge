@@ -63,7 +63,7 @@ export function HomeCopy() {
           id={ABOUT_ID}
           aria-labelledby="about-title"
           tabIndex={-1}
-          style={{ marginBottom: 40, outline: "none" }}
+          style={{ marginBottom: 40, outline: "none", scrollMarginTop: 24 }}
         >
           <h1 id="about-title" style={{ ...heading, fontSize: 18, marginBottom: 20 }}>
             {HEADLINE}
