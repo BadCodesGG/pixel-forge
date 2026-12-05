@@ -29,6 +29,8 @@ import { audio } from "@/host/audio";
 import { TouchPad, useTouchControls } from "./TouchPad";
 import { hintFor, schemeFor, type Scheme } from "./controls";
 import type { InputSource } from "@/host/input";
+import { BRAND } from "@/branding";
+import { goToAbout } from "./aboutLink";
 
 /**
  * THE EDITOR.
@@ -1001,6 +1003,7 @@ export default function Editor() {
               onToggleFullscreen={toggleFullscreen}
               onLevels={() => setDialog({ kind: "levels" })}
               onHelp={() => setDialog({ kind: "controls" })}
+              onAbout={() => goToAbout()}
             />
 
             <ToolRail
@@ -1139,7 +1142,7 @@ export default function Editor() {
                   setDialog(null);
                   // After the Modal's unmount has handed focus back to the How to play button, so
                   // keyboard and screen-reader users land on the copy the link scrolled to.
-                  window.setTimeout(() => document.getElementById("about")?.focus(), 0);
+                  window.setTimeout(() => goToAbout(), 0);
                 }
           }
         />
@@ -1245,7 +1248,7 @@ function TitlePlaque(props: { title: string; dirty: boolean; onRename: () => voi
 }
 
 /** Top-right: fixing mistakes, seeing more, and the level library. */
-function ViewDock(props: {
+export function ViewDock(props: {
   canUndo: boolean;
   canRedo: boolean;
   showGrid: boolean;
@@ -1260,6 +1263,7 @@ function ViewDock(props: {
   onToggleFullscreen: () => void;
   onLevels: () => void;
   onHelp: () => void;
+  onAbout: () => void;
 }) {
   return (
     <Panel
@@ -1311,6 +1315,14 @@ function ViewDock(props: {
       <Divider />
       <IconButton icon="help" label="How to play (?)" onClick={props.onHelp} />
       <ActionButton icon="folder" label="Levels" onClick={props.onLevels} title="All your levels" />
+      {/* Down to the About copy under the game. Fullscreen locks the page to the game, so off there. */}
+      <ActionButton
+        icon="down"
+        label="About"
+        onClick={props.onAbout}
+        disabled={props.fullscreen}
+        title={`About ${BRAND.name}, under the game`}
+      />
     </Panel>
   );
 }

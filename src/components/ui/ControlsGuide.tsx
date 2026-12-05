@@ -5,6 +5,7 @@ import { Modal } from "./Panel";
 import { ActionButton, Divider, ToolButton } from "./Controls";
 import { Icon } from "./Icon";
 import { BRAND } from "@/branding";
+import { ABOUT_ID } from "../aboutLink";
 import { SIZE, TYPE, UI, toneStyle, well, type PixelStyle } from "@/design/tokens";
 import { MOVES, type Move, type Scheme } from "../controls";
 import type { TouchOverride } from "../TouchPad";
@@ -207,7 +208,7 @@ export function ControlsGuide(props: {
         {props.onAbout && (
           <a
             className="pf-focus"
-            href="#about"
+            href={`#${ABOUT_ID}`}
             onClick={props.onAbout}
             style={{
               display: "inline-flex",

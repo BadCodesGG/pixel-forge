@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { BRAND } from "@/branding";
+import { ABOUT_ID } from "@/components/aboutLink";
 import { ABOUT, FAQ, HEADLINE, HOW_IT_WORKS } from "@/lib/home-content";
 import { ROOT_URL } from "@/lib/seo-kit";
 import { SIZE, TYPE, UI, bevel, textOutline } from "@/design/tokens";
@@ -57,8 +58,13 @@ export function HomeCopy() {
   return (
     <div style={{ background: UI.bg, borderTop: `${SIZE.outline}px solid ${UI.ink}` }}>
       <div style={{ maxWidth: 760, margin: "0 auto", padding: "40px 20px 24px" }}>
-        {/* tabIndex -1: How to play's About link moves focus here (Editor.tsx onAbout). */}
-        <section id="about" aria-labelledby="about-title" tabIndex={-1} style={{ marginBottom: 40, outline: "none" }}>
+        {/* tabIndex -1: the dock's About button and How to play's About link move focus here (aboutLink.ts). */}
+        <section
+          id={ABOUT_ID}
+          aria-labelledby="about-title"
+          tabIndex={-1}
+          style={{ marginBottom: 40, outline: "none" }}
+        >
           <h1 id="about-title" style={{ ...heading, fontSize: 18, marginBottom: 20 }}>
             {HEADLINE}
           </h1>
