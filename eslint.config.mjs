@@ -117,6 +117,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Agent worktrees are full repo copies; lint each from its own folder.
+    ".claude/worktrees/**",
   ]),
 ]);
 
