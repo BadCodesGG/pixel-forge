@@ -1132,7 +1132,16 @@ export default function Editor() {
           onSetOverride={touch.setOverride}
           onClose={() => setDialog(null)}
           // Build mode only: while a level runs the page is locked to the game.
-          onAbout={playing ? undefined : () => setDialog(null)}
+          onAbout={
+            playing
+              ? undefined
+              : () => {
+                  setDialog(null);
+                  // After the Modal's unmount has handed focus back to the How to play button, so
+                  // keyboard and screen-reader users land on the copy the link scrolled to.
+                  window.setTimeout(() => document.getElementById("about")?.focus(), 0);
+                }
+          }
         />
       )}
     </div>

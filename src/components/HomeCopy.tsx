@@ -57,7 +57,8 @@ export function HomeCopy() {
   return (
     <div style={{ background: UI.bg, borderTop: `${SIZE.outline}px solid ${UI.ink}` }}>
       <div style={{ maxWidth: 760, margin: "0 auto", padding: "40px 20px 24px" }}>
-        <section id="about" aria-labelledby="about-title" style={{ marginBottom: 40 }}>
+        {/* tabIndex -1: How to play's About link moves focus here (Editor.tsx onAbout). */}
+        <section id="about" aria-labelledby="about-title" tabIndex={-1} style={{ marginBottom: 40, outline: "none" }}>
           <h1 id="about-title" style={{ ...heading, fontSize: 18, marginBottom: 20 }}>
             {HEADLINE}
           </h1>
@@ -85,8 +86,7 @@ export function HomeCopy() {
             {HOW_IT_WORKS.map((step, i) => (
               <li key={step.title} style={card}>
                 <h3 style={{ margin: "0 0 6px", fontSize: TYPE.title, fontWeight: TYPE.titleWeight, color: UI.text }}>
-                  <span style={{ color: UI.gold, marginRight: 8 }}>{i + 1}.</span>
-                  {step.title}
+                  <span style={{ color: UI.gold, marginRight: 4 }}>{i + 1}.</span> {step.title}
                 </h3>
                 <p style={{ ...prose, margin: 0 }}>{step.body}</p>
               </li>
