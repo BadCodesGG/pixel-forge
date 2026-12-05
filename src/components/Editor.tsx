@@ -505,6 +505,27 @@ export default function Editor() {
     return () => document.removeEventListener("fullscreenchange", onChange);
   }, []);
 
+  /**
+   * The page under the game.
+   *
+   * The stage is one viewport tall and the About copy sits below it (page.tsx), so the page can
+   * scroll in build mode. Playing or going fullscreen brings the stage back to the top, and the
+   * root's data-pf-lock turns scrolling off until it ends (globals.css). The edit canvas zooms on
+   * the wheel, so its wheel never scrolls the page: React's onWheel is passive and cannot stop it.
+   */
+  const locked = ui.mode === "play" || fullscreen;
+  useEffect(() => {
+    if (locked) window.scrollTo(0, 0);
+  }, [locked]);
+
+  useEffect(() => {
+    const canvas = editCanvasRef.current;
+    if (!canvas) return;
+    const stop = (e: WheelEvent) => e.preventDefault();
+    canvas.addEventListener("wheel", stop, { passive: false });
+    return () => canvas.removeEventListener("wheel", stop);
+  }, []);
+
   const toggleFullscreen = useCallback(() => {
     if (document.fullscreenElement) void document.exitFullscreen();
     else void document.documentElement.requestFullscreen().catch(() => {});
@@ -872,7 +893,7 @@ export default function Editor() {
   const scheme: Scheme = schemeFor(touch.active, inputSource?.gamepadSeen ?? false);
 
   return (
-    <div style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
+    <div data-pf-lock={locked || undefined} style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
       {/* ---- LAYER 1: THE WORLD ------------------------------------------- */}
       <div
         ref={wrapRef}
@@ -1110,6 +1131,8 @@ export default function Editor() {
           override={touch.override}
           onSetOverride={touch.setOverride}
           onClose={() => setDialog(null)}
+          // Build mode only: while a level runs the page is locked to the game.
+          onAbout={playing ? undefined : () => setDialog(null)}
         />
       )}
     </div>

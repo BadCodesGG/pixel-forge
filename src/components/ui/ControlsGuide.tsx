@@ -104,6 +104,12 @@ export function ControlsGuide(props: {
   override: TouchOverride;
   onSetOverride: (value: TouchOverride) => void;
   onClose: () => void;
+  /**
+   * Given in build mode: shows a link down to the About copy under the game, and closes the
+   * guide as the page scrolls there. A touch screen has no other way to reach it, since every
+   * drag on the canvas draws.
+   */
+  onAbout?: () => void;
 }) {
   const [tab, setTab] = useState<Scheme>(props.scheme);
 
@@ -198,6 +204,24 @@ export function ControlsGuide(props: {
         >
           {BRAND.credit.text}
         </a>
+        {props.onAbout && (
+          <a
+            className="pf-focus"
+            href="#about"
+            onClick={props.onAbout}
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              minHeight: 24,
+              fontSize: TYPE.tiny,
+              fontWeight: TYPE.tinyWeight,
+              color: UI.textDim,
+              textDecoration: "underline",
+            }}
+          >
+            About {BRAND.name}
+          </a>
+        )}
         <span style={{ marginLeft: "auto" }}>
           <ActionButton icon="tick" label="Got it" tone="go" wide onClick={props.onClose} />
         </span>
