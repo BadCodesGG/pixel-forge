@@ -1,5 +1,6 @@
 import type { Viewport } from "next";
 import { Pixelify_Sans, Press_Start_2P } from "next/font/google";
+import { KidsFrame } from "@/components/KidsFrame";
 import { TYPE, UI, type PixelStyle } from "@/design/tokens";
 import "./globals.css";
 
@@ -66,7 +67,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
   return (
     <html lang="en" className={`${ui.variable} ${display.variable} antialiased`}>
-      <body style={bodyStyle}>{children}</body>
+      <body style={bodyStyle}>
+        <KidsFrame />
+        {children}
+      </body>
     </html>
   );
 }
